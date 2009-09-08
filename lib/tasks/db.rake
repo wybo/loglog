@@ -44,4 +44,13 @@ namespace :db do
     Rake::Task["db:schema:load"].invoke
     Rake::Task["db:fixtures:load"].invoke
   end
+
+  namespace :sessions do
+    desc "Cleans out sessions older than 10 days"
+    task :clean => :environment do
+      ActiveRecord::Base.connection.execute(
+          "DELETE FROM #{session_table_name}" +
+          " WHERE updated_at < '#{10.days.ago.to_s(:db)}'")
+    end
+  end
 end
