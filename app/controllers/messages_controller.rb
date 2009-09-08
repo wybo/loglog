@@ -12,29 +12,36 @@
 #++#
 
 class MessagesController < ApplicationController
+  ### Filters
+
+  before_filter :find_app
+  before_filter :find, :only => :show
+
+  ### Filter-functions
+
+  def find
+    @message = Message.find(params[:id])
+  end
+
   ### REST-methods
 
   def show
-    # TODO include channel name
-    @message = Message.find(params[:id])
-
     respond_to do |format|
       format.xml { render :xml => @message }
     end
   end
 
   def create
-    app = App.find_by_name(params[:app_id])
-    if current_app == app
+    if current_app == @app
       mess = params[:message].dup
       ok, last_message = true
       if mess[:channel_names]
         mess.delete(:channel_names).split(',').each do |channel_name|
-          ok = self.save_message(mess, app, channel_name) if ok
+          ok = self.save_message(mess, @app, channel_name) if ok
         end
       elsif mess[:channel_name]
         channel_name = mess.delete(:channel_name)
-        ok = self.save_message(mess, app, channel_name)
+        ok = self.save_message(mess, @app, channel_name)
       end
   
       if ok
@@ -44,7 +51,8 @@ class MessagesController < ApplicationController
         render :xml => last_message.errors, :status => :unprocessable_entity
       end
     else
-      render :xml => last_message.errors, :status => :unprocessable_entity
+      render :xml => {:error => "You have no permission to do this"},
+          :status => :unprocessable_entity
     end
   end
 
