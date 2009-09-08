@@ -5,15 +5,15 @@ namespace :global do
   namespace :deploy do
     desc "Updates the code and restarts"
     task :default do
-      find_and_execute_task("logilogi:deploy:default_no_webserver_restart")
-      find_and_execute_task("logilogi:webserver:restart")
+      find_and_execute_task("loglog:deploy:default_no_webserver_restart")
+      find_and_execute_task("loglog:webserver:restart")
     end
 
     desc "Updates, executes migrations / rebuilds the db (only for edge stage) and restarts daemons"
     task :full do
       default
-      find_and_execute_task("logilogi:deploy:full_no_webserver_restart")
-      find_and_execute_task("logilogi:webserver:restart")
+      find_and_execute_task("loglog:deploy:full_no_webserver_restart")
+      find_and_execute_task("loglog:webserver:restart")
     end
   end
 
@@ -24,8 +24,8 @@ namespace :global do
 
   namespace :server do
     task :restart do
-      find_and_execute_task("logilogi:mongrels:restart")
-      find_and_execute_task("logilogi:webserver:restart")
+      find_and_execute_task("loglog:mongrels:restart")
+      find_and_execute_task("loglog:webserver:restart")
     end
   end
 end
