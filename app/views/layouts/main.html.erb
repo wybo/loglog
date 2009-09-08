@@ -1,0 +1,18 @@
+<%= render :partial => 'layouts/head' %>
+
+  <%= render :partial => 'layouts/title_bar' %>
+
+  <%= yield :top_body %>
+  <%= show_flash('exposed') %>
+
+  <div class="main_column">
+    <%= yield %>
+  </div>
+
+  <div class="side_column">
+    <%= yield :sidebar_body %>
+  </div>
+
+  <%= render :partial => 'layouts/footer' %>
+
+<%= render :partial => 'layouts/foot' %>

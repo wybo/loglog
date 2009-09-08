@@ -1,0 +1,48 @@
+<h1>Channel <%= @channel %></h1>
+
+<h2>Feeds</h2>
+
+<table>
+  <tr>
+    <td class="label">
+      <h3>Live</h3>
+    </td>
+    <td class="type">
+      <%= link_to_type('rss', 'RSS', app_channel_feed_url(
+          :channel_id => @channel.name, :format => 'atom')) %>
+    </td>
+  </tr>
+</table>
+
+<h2>Periodicals</h2>
+
+<table>
+  <tr>
+    <td class="label">
+      <h3>Daily</h3>
+    </td>
+    <td class="type">
+      <%= link_to_type('txt', 'TXT', app_channel_period_url(
+          :channel_id => @channel.name, :id => 'daily', :format => 'txt')) %>
+    </td>
+  </tr>
+  <tr>
+    <td class="label">
+      <h3>Weekly</h3>
+    </td>
+    <td class="type">
+      <%= link_to_type('txt', 'TXT', app_channel_period_url(
+          :channel_id => @channel.name, :id => 'weekly', :format => 'txt')) %>
+    </td>
+  </tr>
+  <tr>
+    <td class="label">
+      <h3>Monthly</h3>
+    </td>
+    <td class="type">
+      <%= link_to_type('txt', 'TXT', app_channel_period_url(
+          :channel_id => @channel.name, :id => 'monthly', :format => 'txt')) %>
+    </td>
+  </tr>
+
+</table>

@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   xmlns:dc="http://purl.org/dc/elements/1.1/"
+   xmlns:cc="http://creativecommons.org/ns#"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:svg="http://www.w3.org/2000/svg"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   version="1.0"
+   width="64"
+   height="64"
+   id="RSSicon"
+   viewBox="0 0 256 256"
+   sodipodi:version="0.32"
+   inkscape:version="0.46"
+   sodipodi:docname="txt.svg"
+   inkscape:output_extension="org.inkscape.output.svg.inkscape"
+   inkscape:export-filename="/home/wybo/loglog/trunk/public/images/txt.png"
+   inkscape:export-xdpi="90"
+   inkscape:export-ydpi="90">
+  <sodipodi:namedview
+     inkscape:window-height="974"
+     inkscape:window-width="1280"
+     inkscape:pageshadow="2"
+     inkscape:pageopacity="0.0"
+     guidetolerance="10.0"
+     gridtolerance="10.0"
+     objecttolerance="10.0"
+     borderopacity="1.0"
+     bordercolor="#666666"
+     pagecolor="#ffffff"
+     id="base"
+     showgrid="false"
+     inkscape:zoom="11.313708"
+     inkscape:cx="31.930146"
+     inkscape:cy="31.9667"
+     inkscape:window-x="0"
+     inkscape:window-y="25"
+     inkscape:current-layer="RSSicon" />
+  <metadata
+     id="metadata2489">
+    <rdf:RDF>
+      <cc:Work
+         rdf:about="">
+        <dc:format>image/svg+xml</dc:format>
+        <dc:type
+           rdf:resource="http://purl.org/dc/dcmitype/StillImage" />
+      </cc:Work>
+    </rdf:RDF>
+  </metadata>
+  <defs
+     id="defs2459">
+    <inkscape:perspective
+       id="perspective2491"
+       inkscape:persp3d-origin="64 : 42.666667 : 1"
+       inkscape:vp_z="128 : 64 : 1"
+       inkscape:vp_y="0 : 1000 : 0"
+       inkscape:vp_x="0 : 64 : 1"
+       sodipodi:type="inkscape:persp3d" />
+    <linearGradient
+       id="RSSg"
+       y2="0.91500002"
+       x2="0.91500002"
+       y1="0.085000001"
+       x1="0.085000001">
+      <stop
+         style="stop-color:#e3712d;stop-opacity:1;"
+         id="stop2462"
+         stop-color="#E3702D"
+         offset="0" />
+      <stop
+         style="stop-color:#fb9e3a;stop-opacity:1;"
+         id="stop2468"
+         stop-color="#FB9E3A"
+         offset="0.5" />
+      <stop
+         style="stop-color:#d95b29;stop-opacity:1;"
+         id="stop2474"
+         stop-color="#D95B29"
+         offset="1" />
+    </linearGradient>
+    <linearGradient
+       id="RSSg-641"
+       y2="0.91500002"
+       x2="0.91500002"
+       y1="0.085000001"
+       x1="0.085000001">
+      <stop
+         style="stop-color:#8b8b8b;stop-opacity:1;"
+         id="stop3293"
+         stop-color="#E3702D"
+         offset="0" />
+      <stop
+         style="stop-color:#aeaeae;stop-opacity:1;"
+         id="stop3295"
+         stop-color="#FB9E3A"
+         offset="0.5" />
+      <stop
+         style="stop-color:#7b7b7b;stop-opacity:1;"
+         id="stop3297"
+         stop-color="#D95B29"
+         offset="1" />
+    </linearGradient>
+  </defs>
+  <rect
+     style="fill:#767676"
+     id="rect2476"
+     y="0"
+     x="0"
+     ry="55"
+     rx="55"
+     height="256"
+     width="256" />
+  <rect
+     style="fill:#aeaeae"
+     id="rect2478"
+     y="5"
+     x="5"
+     ry="50"
+     rx="50"
+     height="246"
+     width="246" />
+  <rect
+     style="fill:url(#RSSg-641)"
+     id="rect2480"
+     y="10"
+     x="10"
+     ry="47"
+     rx="47"
+     height="236"
+     width="236" />
+  <text
+     xml:space="preserve"
+     style="font-size:238.29298401px;font-style:normal;font-weight:bold;fill:#ffffff;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:Bitstream Vera Sans"
+     x="40.591202"
+     y="221.92284"
+     id="text3340"
+     transform="scale(1.0592975,0.9440218)"><tspan
+       sodipodi:role="line"
+       id="tspan3342"
+       x="40.591202"
+       y="221.92284">T</tspan></text>
+  <rect
+     y="109.75"
+     x="166.79391"
+     height="35.75"
+     width="46.564861"
+     id="rect3344"
+     style="opacity:1;fill:#ffffff;fill-opacity:1;fill-rule:evenodd;stroke:none;stroke-width:4.76300001;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1" />
+  <rect
+     style="opacity:1;fill:#ffffff;fill-opacity:1;fill-rule:evenodd;stroke:none;stroke-width:4.76300001;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
+     id="rect3358"
+     width="46.564861"
+     height="35.75"
+     x="166.79391"
+     y="173.75" />
+  <rect
+     style="opacity:1;fill:#ffffff;fill-opacity:1;fill-rule:evenodd;stroke:none;stroke-width:4.76300001;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
+     id="rect3360"
+     width="46.564861"
+     height="35.75"
+     x="44.120434"
+     y="109.83839" />
+  <rect
+     y="173.83839"
+     x="44.120434"
+     height="35.75"
+     width="46.564861"
+     id="rect3362"
+     style="opacity:1;fill:#ffffff;fill-opacity:1;fill-rule:evenodd;stroke:none;stroke-width:4.76300001;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1" />
+</svg>

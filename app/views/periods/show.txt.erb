@@ -1,0 +1,16 @@
+<% 
+@messages.group_by(&:kind).each do |kind, similar_messages|
+%>~ <%= kind %> ~
+
+<%
+  similar_messages.each do |message|
+%>  <%= message.author %>
+
+<%= word_wrap(message.text, :line_width => 40) %>
+
+<%= message.url %>
+
+<% 
+  end
+end
+%>

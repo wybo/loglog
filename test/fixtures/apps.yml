@@ -1,0 +1,9 @@
+enll:
+  name: 'enll'
+  email: 'admin@company.com'
+  crypted_password: 'da2420651b388a0c9c7084ce5e3e22b252904addf6b93b386dca535bf6727dd8802f0232ab48f617017e6250d294c9eafa7d7ffcb994602d4190610739cf9fac'
+  password_salt: '263474353ec9d6c1f080ecb1735229900736ece08510df35c186cc4b66149a72230bd031f838e60085620c8aeee86d26d54dc65222f0e681a865890d447b864a'
+  persistence_token: 'de4f79493e1a67bdf9348f6a44291d75f82a71b25b23f27e2378f6b7688b759c96592b0c4522dbe3c9f7ce0589f92148684c45e11437c02f03d09d9ae0b2a0bf'
+  single_access_token: 'prBFU_oAhoG5eu6zlY2O'
+  last_login_at: <%= 2.days.ago.to_s(:db) %>
+  created_at: <%= 10.days.ago.to_s(:db) %>

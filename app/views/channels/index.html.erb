@@ -1,0 +1,7 @@
+<h1>Channels for <%= @app.name %></h1>
+
+<ul>
+  <% @channels.each do |channel| %>
+    <li><%= link_to channel.name, app_channel_url(:app_id => @app.name, :id => channel.name) %></li>
+  <% end %>
+</ul>

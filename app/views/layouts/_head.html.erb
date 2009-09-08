@@ -1,0 +1,19 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<head>
+  <title><%= @page_name %> - <%= SITE_NAME %> - <%= TITLE_LINE %></title>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+  <meta name="Keywords" content="<%= HEADER_KEYWORDS %>" />
+  <meta name="Description" content="<%= HEADER_DESCRIPTION %>" />
+  <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon" />
+  <!-- TinyMCE is included on edits -->
+  <%= javascript_include_tag :defaults, :cache => true %>
+  <%= stylesheet_link_tag "loglog" %>
+  <!--[if IE]>
+    <%= stylesheet_link_tag "ie" %>
+  <![endif]-->
+</head>
+
+<body id="<%= @page_id %>" class="<%= @page_class %>">
+  <div id="container">

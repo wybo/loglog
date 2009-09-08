@@ -1,0 +1,58 @@
+logi_john_johnson_userjohnjohnson:
+  channel: userjohnjohnson
+  kind: 'Logi'
+  title: 'So it happened'
+  author: 'John Johnson'
+  text: 'And thus and there and so Johns logi'
+  url: 'http://www.logilogi.org/Mooo'
+  created_at: <%= 20.hours.ago.to_s(:db) %>
+logi_john_johnson_logis:
+  channel: logis
+  kind: 'Logi'
+  title: 'So it happened'
+  author: 'John Johnson'
+  text: 'And thus and there and so Johns logi'
+  url: 'http://www.logilogi.org/Mooo'
+  created_at: <%= 20.hours.ago.to_s(:db) %>
+remark_john_johnson_userjohnjohnson:
+  channel: userjohnjohnson
+  kind: 'Remark'
+  author: 'John Johnson'
+  text: 'And thus and there and so Johns remark'
+  url: 'http://www.logilogi.org/Mooo'
+  created_at: <%= 2.days.ago.to_s(:db) %>
+remark_john_johnson_remarks:
+  channel: remarks
+  kind: 'Remark'
+  author: 'John Johnson'
+  text: 'And thus and there and so Johns remark'
+  url: 'http://www.logilogi.org/Mooo'
+  created_at: <%= 2.days.ago.to_s(:db) %>
+remark_kevin_kohl_userjohnjohnson:
+  channel: userjohnjohnson
+  kind: 'Remark'
+  author: 'Kevin Kohl'
+  text: 'And thus and there and so Kevins remark'
+  url: 'http://www.logilogi.org/Mooo'
+  created_at: <%= 2.weeks.ago.to_s(:db) %>
+remark_kevin_kohl_remarks:
+  channel: remarks
+  kind: 'Remark'
+  author: 'Kevin Kohl'
+  text: 'And thus and there and so Kevins remark2'
+  url: 'http://www.logilogi.org/Mooo'
+  created_at: <%= 2.weeks.ago.to_s(:db) %>
+remark_sander_samson_userjohnjohnson:
+  channel: userjohnjohnson
+  kind: 'Remark'
+  author: 'Sander Samson'
+  text: 'And thus and there and so Sanders remark'
+  url: 'http://www.logilogi.org/Mooo'
+  created_at: <%= 6.weeks.ago.to_s(:db) %>
+remark_sander_samson_remarks:
+  channel: remarks
+  kind: 'Remark'
+  author: 'Sander Samson'
+  text: 'And thus and there and so Sanders remark2'
+  url: 'http://www.logilogi.org/Mooo'
+  created_at: <%= 6.weeks.ago.to_s(:db) %>
