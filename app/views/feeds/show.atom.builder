@@ -7,9 +7,8 @@ atom_feed do |feed|
       "href" => url_for(:only_path => false)
 
   @messages.each do |message|
-    feed.entry(message) do |entry|
-      entry.title(message.title || message.kind)
-      entry.link(message.url)
+    feed.entry(message, :url => message.url) do |entry|
+      entry.title(message.title)
       entry.content(message.text + '...', :type => 'text')
 
 #      entry.categories do |categories|

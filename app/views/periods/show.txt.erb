@@ -4,11 +4,13 @@
 
 <%
   similar_messages.each do |message|
-%>  <%= message.author %>
+    if message.title and !message.title.empty?
+%><%= message.title %>
 
-<%= word_wrap(message.text, :line_width => 40) %>
+<% end %>  <%= word_wrap(message.text, :line_width => 70) %>
+                                - <%= message.author %>
 
-<%= message.url %>
+  <%= message.url %>
 
 <% 
   end
