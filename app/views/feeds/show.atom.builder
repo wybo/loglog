@@ -1,6 +1,10 @@
 atom_feed do |feed|
   feed.title(@title)
-  feed.updated((@messages.first.created_at))
+  if @messages.empty?
+    feed.updated(Time.now)
+  else
+    feed.updated(@messages.first.created_at)
+  end
   feed.link "rel" => "self",
       "href" => url_for(:only_path => false, :format => 'atom')
   feed.link "rel" => "alternate",

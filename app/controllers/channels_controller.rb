@@ -25,7 +25,7 @@ class ChannelsController < ApplicationController
   ### Filter-functions
 
   def find
-    @channel = @app.channels.find_by_name(params[:id])
+    @channel = @app.channels.find_or_build_by_name(params[:id])
   end
 
   ### Bodies

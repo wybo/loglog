@@ -19,7 +19,7 @@ class FeedsController < ApplicationController
   ### REST-methods
 
   def show
-    @messages = @channel.messages
+    @messages = @channel.messages.find(:all, :order => "created_at DESC", :limit => 30)
     respond_to do |format|
       format.atom do
         @title = 'LogLog ' + @channel.name + ' channel'

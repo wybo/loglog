@@ -20,7 +20,16 @@ class App < ActiveRecord::Base
 
   ### Relationships
 
-  has_many :channels, :dependent => :destroy
+  has_many :channels, :dependent => :destroy do
+      def find_or_build_by_name(name)
+        channel = find_by_name(name)
+        if channel
+          return channel
+        else
+          return Channel.new(:app => proxy_owner, :name => name)
+        end
+      end
+    end
 
   ### Filters
   
@@ -36,17 +45,6 @@ class App < ActiveRecord::Base
   validates_format_of :email, :with => /^[A-Za-z0-9_\.\-]+@[A-Za-z0-9\._-]+\.[A-Za-z]+$/,
                       :message => "is incorrect, please check for typo's"
   validates_length_of :password, :minimum => 6, :on => :create, :allow_nil => true
-
-  ### Methods
-
-  def or_new_channel_for_name(name)
-    c = self.channels.find_by_name(name)
-    if c.nil?
-      return Channel.new(:app => self, :name => name)
-    else
-      return c
-    end
-  end
 
   ### Filter-functions (some are public)
 

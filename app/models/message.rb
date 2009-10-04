@@ -35,6 +35,6 @@ class Message < ActiveRecord::Base
   ### Methods
 
   def set_channel_from(app, channel_name)
-    self.channel = app.or_new_channel_for_name(channel_name)
+    self.channel = app.channels.find_or_build_by_name(channel_name)
   end
 end

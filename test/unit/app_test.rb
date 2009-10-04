@@ -16,15 +16,15 @@ require File.dirname(__FILE__) + '/../test_helper'
 class AppTest < ActiveSupport::TestCase
   fixtures :all
 
-  def test_or_new_channel_for_name
+  def test_channels_find_or_build_by_name
     a = apps(:enll)
     # existing
     assert_equal channels(:logis),
-        a.or_new_channel_for_name('logis')
+        a.channels.find_or_build_by_name('logis')
 
     # new
     assert_equal 'far_cries',
-        a.or_new_channel_for_name('far_cries').name
+        a.channels.find_or_build_by_name('far_cries').name
   end
 
   def test_assert_persistence_token

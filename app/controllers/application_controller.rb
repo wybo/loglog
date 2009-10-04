@@ -20,7 +20,7 @@ class ApplicationController < ActionController::Base
   end
 
   def find_channel
-    @channel = @app.channels.find_by_name(params[:channel_id])
+    @channel = @app.channels.find_or_build_by_name(params[:channel_id])
   end
 
   # Returns the current app session, see authlogic.
