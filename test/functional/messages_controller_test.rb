@@ -63,4 +63,25 @@ class MessagesControllerTest < ActionController::TestCase
     logis.reload
     assert_equal messages_count + 1, logis.messages.count
   end
+
+  def test_create_non_unique
+    enll = apps(:enll)
+    logis = channels(:logis)
+    messages_count = logis.messages.count
+    login(enll)
+
+    # Non-unique message, not created
+    m1 = messages(:logi_unique_logis)
+    post :create, :app_id => enll.name, :format => "xml",
+        :message => {
+            :kind => "Logi",
+            :channel_names => logis.name.to_s + ",u_eduard_edison",
+            :title => "This is a second logi",
+            :author => "Eduard Edison",
+            :text => "Hi, welcome to another logi",
+            :url => "http://www.yahoo.com",
+            :unique_id => m1.unique_id}
+    logis.reload
+    assert_equal messages_count, logis.messages.count
+  end
 end

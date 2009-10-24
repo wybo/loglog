@@ -33,15 +33,15 @@ class MessagesController < ApplicationController
 
   def create
     if current_app == @app
-      mess = params[:message].dup
+      m_params = params[:message].dup
       ok, last_message = true
-      if mess[:channel_names]
-        mess.delete(:channel_names).split(',').each do |channel_name|
-          ok = self.save_message(mess, @app, channel_name) if ok
+      if m_params[:channel_names]
+        m_params.delete(:channel_names).split(',').each do |channel_name|
+          ok = self.save_message(m_params, @app, channel_name) if ok
         end
-      elsif mess[:channel_name]
-        channel_name = mess.delete(:channel_name)
-        ok = self.save_message(mess, @app, channel_name)
+      elsif m_params[:channel_name]
+        channel_name = m_params.delete(:channel_name)
+        ok = self.save_message(m_params, @app, channel_name)
       end
   
       if ok
@@ -61,6 +61,11 @@ class MessagesController < ApplicationController
   def save_message(mess, app, channel_name)
     last_message = Message.new(mess)
     last_message.set_channel_from(app, channel_name)
-    return last_message.save
+    ok = last_message.save
+    if ok or last_message.not_unique?
+      return true
+    else
+      return false
+    end
   end
 end

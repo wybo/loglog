@@ -18,7 +18,7 @@ class AppsController < ApplicationController
 
   ### Filters
 
-  before_filter :find
+  before_filter :find, :page_name
 
   ### Filter-method
 

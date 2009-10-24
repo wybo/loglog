@@ -44,7 +44,5 @@ Rails::Initializer.run do |config|
   # config.i18n.default_locale = :de
 end
 
-SITE_NAME = "LogLog.org"
-TITLE_LINE = "Yo"
-HEADER_KEYWORDS = "Yo"
-HEADER_DESCRIPTION = "Yo"
+# And at last load the configuration
+require File.join(RAILS_ROOT, 'config', 'config')

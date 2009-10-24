@@ -54,6 +54,15 @@ class ApplicationController < ActionController::Base
     end
   end 
 
+  def page_name
+    @page_name = self.auto_page_name
+  end
+
+  def auto_page_name
+    return (params[:controller] + ' ' + params[:action]).gsub(/(^|\s)(.)/) {
+        $1 + $2.upcase }
+  end
+
   # Scrub sensitive parameters from your log
   # filter_parameter_logging :password
 end

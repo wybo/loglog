@@ -22,7 +22,7 @@ class FeedsController < ApplicationController
     @messages = @channel.messages.find(:all, :order => "created_at DESC", :limit => 30)
     respond_to do |format|
       format.atom do
-        @title = 'LogLog ' + @channel.name + ' channel'
+        @title = 'LogLog Channel ' + @channel.name 
       end
     end
   end

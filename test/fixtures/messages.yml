@@ -56,3 +56,12 @@ remark_sander_samson_remarks:
   text: 'And thus and there and so Sanders remark2'
   url: 'http://www.logilogi.org/Mooo'
   created_at: <%= 6.weeks.ago.to_s(:db) %>
+logi_unique_logis:
+  channel: logis
+  kind: 'Logi'
+  title: 'So it was unique'
+  author: 'Unique'
+  text: 'And thus and there and so Unique a logi'
+  url: 'http://www.logilogi.org/Mooouniq'
+  created_at: <%= 20.hours.ago.to_s(:db) %>
+  unique_id: 'hapatraplla043'

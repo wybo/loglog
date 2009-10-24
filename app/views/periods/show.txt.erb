@@ -7,7 +7,7 @@
     if message.title and !message.title.empty?
 %><%= message.title %>
 
-<% end %>  <%= word_wrap(message.text, :line_width => 70) %>
+<% end %>  <%= word_wrap(message.text + ' ...', :line_width => 70) %>
                                 - <%= message.author %>
 
   <%= message.url %>

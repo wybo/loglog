@@ -24,6 +24,7 @@ namespace :loglog do
 
   # Copied from something.rb.tmpl to something.rb
   SHARED_TEMPLATE_FILES = [
+      "config/config.rb",
       "config/database.yml",
       "config/mongrel_cluster.yml"
     ]

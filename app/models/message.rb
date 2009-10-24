@@ -32,8 +32,20 @@ class Message < ActiveRecord::Base
           end }
   }
 
+  ###### Validations
+
+  validates_uniqueness_of :unique_id, :scope => :channel_id, :allow_nil => :true
+
   ### Methods
 
+  # For finding out if this is a duplicate
+  #
+  def not_unique?
+    Message.find_by_unique_id(self.unique_id)
+  end
+
+  # Gets a channel for the given name & app
+  #
   def set_channel_from(app, channel_name)
     self.channel = app.channels.find_or_build_by_name(channel_name)
   end

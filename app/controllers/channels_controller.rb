@@ -21,12 +21,7 @@ class ChannelsController < ApplicationController
   before_filter :find_app
   before_filter :find,
     :except => :index
-
-  ### Filter-functions
-
-  def find
-    @channel = @app.channels.find_or_build_by_name(params[:id])
-  end
+  before_filter :page_name
 
   ### Bodies
 
@@ -46,7 +41,17 @@ class ChannelsController < ApplicationController
   def show
   end
 
-  ### Body-methods
+  ### Filter-functions
 
-#  protected
+  def find
+    @channel = @app.channels.find_or_build_by_name(params[:id])
+  end
+
+  def page_name
+    if params[:action] == "show"
+      @page_name = "Channel " + @channel.name
+    else
+      super
+    end
+  end
 end
