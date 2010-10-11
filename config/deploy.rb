@@ -13,6 +13,8 @@ set :runner, "www-data"
 set :remote_user, "wybo"
 set :keep_releases, 5
 
+default_run_options[:pty] = true
+
 # If you aren't using Subversion to manage your source code, specify
 # your SCM below:
 # set :scm, :subversion
