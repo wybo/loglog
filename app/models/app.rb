@@ -1,5 +1,5 @@
 #--#
-# Copyright: (c) 2009 The LogiLogi Foundation <foundation@logilogi.org>
+# Copyright: (c) 2009-2026 The LogiLogi Foundation <foundation@logilogi.org>
 #
 # License:
 #   This file is part of the LogLog program. LogLog is Free Software.
@@ -11,50 +11,47 @@
 #   (doc/LICENSE contains the full text of the legally binding license).
 #++#
 
-class App < ActiveRecord::Base
-  ### Acts as
-  
-  acts_as_authentic do |options| 
-    options.login_field = :email
-  end
+# An application (like a language of LogiLogi) that sends its messages to
+# LogLog. It authenticates with its API key, the single_access_token.
+class App < ApplicationRecord
+  ### Constants
+
+  EMAIL_FORMAT = /\A[A-Za-z0-9_.\-+]+@[A-Za-z0-9._-]+\.[A-Za-z]+\z/
 
   ### Relationships
 
-  has_many :channels, :dependent => :destroy do
-      def find_or_build_by_name(name)
-        channel = find_by_name(name)
-        if channel
-          return channel
-        else
-          return Channel.new(:app => proxy_owner, :name => name)
-        end
-      end
+  has_many :channels, dependent: :destroy do
+    # The channel with the given name, or a new (unsaved) one: channels are
+    # created when the first message is sent to them.
+    def find_or_build_by_name(name)
+      find_by(name:) || build(name:)
     end
+  end
 
-  ### Filters
-  
-  before_create :assert_persistence_token
+  ### Tokens
+
+  has_secure_token :single_access_token
+  alias_attribute :api_key, :single_access_token
 
   ### Validations
 
-  validates_uniqueness_of :name
-  validates_format_of :name, :with => /^[\w_]+$/,
-                      :message => "should only contain alphanumerical symbols or" +
-                          " underscores"
-  validates_uniqueness_of :email
-  validates_format_of :email, :with => /^[A-Za-z0-9_\.\-]+@[A-Za-z0-9\._-]+\.[A-Za-z]+$/,
-                      :message => "is incorrect, please check for typo's"
-  validates_length_of :password, :minimum => 6, :on => :create, :allow_nil => true
+  validates :name, uniqueness: true, length: { maximum: 20 },
+    format: { with: /\A\w+\z/, message: "should only contain alphanumerical symbols or underscores" }
+  validates :email, uniqueness: true, length: { maximum: 40 },
+    format: { with: EMAIL_FORMAT, message: "is incorrect, please check for typo's" }
 
-  ### Filter-functions (some are public)
+  ### Class-methods
 
-  protected
+  # The app with the given API key, if there is one.
+  def self.authenticate(api_key)
+    return if api_key.blank?
 
-  # Makes sure the persistence token is not null.
-  #
-  def assert_persistence_token
-    if self.persistence_token.nil? or self.persistence_token.empty?
-      self.persistence_token = App.unique_token
-    end
+    find_by(single_access_token: api_key.to_s)
+  end
+
+  ### Methods
+
+  def to_param
+    name
   end
 end

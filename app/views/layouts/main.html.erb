@@ -1,9 +1,9 @@
-<%= render :partial => 'layouts/head' %>
+<%= render "layouts/head" %>
 
-  <%= render :partial => 'layouts/title_bar' %>
+  <%= render "layouts/title_bar" %>
 
   <%= yield :top_body %>
-  <%= show_flash('exposed') %>
+  <%= show_flash %>
 
   <div class="main_column">
     <%= yield %>
@@ -13,6 +13,6 @@
     <%= yield :sidebar_body %>
   </div>
 
-  <%= render :partial => 'layouts/footer' %>
+  <%= render "layouts/footer" %>
 
-<%= render :partial => 'layouts/foot' %>
+<%= render "layouts/foot" %>

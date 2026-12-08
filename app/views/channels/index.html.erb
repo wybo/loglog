@@ -2,6 +2,6 @@
 
 <ul>
   <% @channels.each do |channel| %>
-    <li><%= link_to channel.name, app_channel_url(:app_id => @app.name, :id => channel.name) %></li>
+    <li><%= link_to channel.name, app_channel_url(@app, channel) %></li>
   <% end %>
 </ul>

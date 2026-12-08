@@ -1,0 +1,38 @@
+#!/bin/sh
+# Runs rake tasks of the production site from cron (see config/deploy/crontab),
+# with the Ruby and the settings of the server (see config/deploy/README.md).
+#
+#   /var/www/loglog/bin/cron db:backup
+#
+# Output goes to log/cron.log; on failure a line is also written to stderr,
+# so that cron mails it. A run is skipped while the previous run of the same
+# tasks is still busy.
+set -eu
+
+APP_ROOT=$(cd "$(dirname "$0")/.." && pwd)
+ENV_FILE=${LOGLOG_ENV_FILE:-$HOME/.config/loglog/production.env}
+RUBY_BIN=${LOGLOG_RUBY_BIN:-$HOME/.rubies/ruby-4.0.10/bin}
+
+cd "$APP_ROOT"
+PATH=$RUBY_BIN:/usr/local/bin:/usr/bin:/bin
+export PATH
+set -a
+. "$ENV_FILE"
+set +a
+
+mkdir -p tmp log
+exec 9>"tmp/cron-$(echo "$*" | tr -c 'a-zA-Z0-9' '_').lock"
+if ! flock -n 9; then
+  echo "$(date '+%F %T') skipped $*: still running" >> log/cron.log
+  exit 0
+fi
+
+echo "$(date '+%F %T') start $*" >> log/cron.log
+if bin/rails "$@" >> log/cron.log 2>&1; then
+  echo "$(date '+%F %T') done $*" >> log/cron.log
+else
+  status=$?
+  echo "$(date '+%F %T') FAILED $* (exit $status)" >> log/cron.log
+  echo "LogLog cron: bin/rails $* failed with exit $status, see $APP_ROOT/log/cron.log" >&2
+  exit $status
+fi

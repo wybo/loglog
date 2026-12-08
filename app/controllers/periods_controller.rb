@@ -1,5 +1,5 @@
 #--#
-# Copyright: (c) 2006-2009 The LogiLogi Foundation <foundation@logilogi.org>
+# Copyright: (c) 2006-2026 The LogiLogi Foundation <foundation@logilogi.org>
 #
 # License:
 #   This file is part of the LogLog program. LogiLogi is Free Software.
@@ -11,20 +11,17 @@
 #   (doc/LICENSE contains the full text of the legally binding license).
 #++#
 
+# Everything that was sent to a channel in the last day, week or month, as
+# plain text, which LogiLogi mails to the users that subscribed to it.
 class PeriodsController < ApplicationController
-  ### Filters
-
-  before_filter :find_app, :find_channel
-
-  ### REST-methods
+  before_action :find_app, :find_channel
 
   def show
-    @messages = @channel.messages.for_period(params[:id])
+    return head :not_found unless Message::PERIODS.key?(params[:id])
+
+    @messages = @channel.messages.for_period(params[:id]).order(:created_at, :id)
     respond_to do |format|
-#      format.html do
-#      end
-      format.txt do
-      end
+      format.txt
     end
   end
 end

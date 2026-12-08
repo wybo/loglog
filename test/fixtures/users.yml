@@ -1,6 +1,0 @@
-johnjohnson:
-  remote_id: 132
-  persistence_token: '263474353ec9d6c1f080ecb1735229900736ece08510df35c186cc4b66149a72230bd031f838e60085620c8aeee86d26d54dc65222f0e681a865890d447b864a'
-  perishable_token: 'kpCpp4P1Nh9jRrsUgmJd'
-  last_login_at: <%= 2.hours.ago.to_s(:db) %>
-  created_at: <%= 6.weeks.ago.to_s(:db) %>

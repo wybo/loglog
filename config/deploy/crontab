@@ -1,0 +1,12 @@
+# The cron job of LogLog, for the user that runs it (wybo) on the server. Add
+# it to that user's crontab (crontab -e), next to the jobs of LogiLogi.
+#
+# The jobs run with the Ruby and settings of the server through bin/cron,
+# which logs to log/cron.log. Cron mails failures to MAILTO.
+MAILTO=wybo
+
+# Backs up the database to ~/backup/logilogi, keeping 30 days
+40 4 * * * BACKUP_DIR=/home/wybo/backup/logilogi KEEP_DAYS=30 /var/www/loglog/bin/cron db:backup
+
+# Keeps the cron.log from growing without end
+48 4 * * 0 /usr/bin/find /var/www/loglog/log -name cron.log -size +10M -exec /usr/bin/truncate -s 0 {} \;

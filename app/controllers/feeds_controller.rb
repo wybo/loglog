@@ -1,5 +1,5 @@
 #--#
-# Copyright: (c) 2006-2009 The LogiLogi Foundation <foundation@logilogi.org>
+# Copyright: (c) 2006-2026 The LogiLogi Foundation <foundation@logilogi.org>
 #
 # License:
 #   This file is part of the LogLog program. LogiLogi is Free Software.
@@ -12,18 +12,15 @@
 #++#
 
 class FeedsController < ApplicationController
-  ### Filters
+  FEED_LENGTH = 30
 
-  before_filter :find_app, :find_channel
-
-  ### REST-methods
+  before_action :find_app, :find_channel
 
   def show
-    @messages = @channel.messages.find(:all, :order => "created_at DESC", :limit => 30)
+    @messages = @channel.messages.latest.limit(FEED_LENGTH)
+    @title = "LogLog Channel #{@channel.name}"
     respond_to do |format|
-      format.atom do
-        @title = 'LogLog Channel ' + @channel.name 
-      end
+      format.atom
     end
   end
 end

@@ -1,0 +1,27 @@
+# LogLog (Rails, Puma), as a systemd user service of the user that runs it
+# (wybo), who has lingering enabled, so that it runs without a login.
+# Install it with:
+#   mkdir -p ~/.config/systemd/user
+#   cp /var/www/loglog/config/deploy/loglog.service ~/.config/systemd/user/
+#   systemctl --user daemon-reload && systemctl --user enable --now loglog
+# Its log: journalctl --user -u loglog
+[Unit]
+Description=LogLog (Rails, Puma)
+After=network.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+WorkingDirectory=/var/www/loglog
+Environment=PATH=%h/.rubies/ruby-4.0.10/bin:/usr/local/bin:/usr/bin:/bin
+# RAILS_ENV, SECRET_KEY_BASE, PORT, BINDING and such (see README.md)
+EnvironmentFile=%h/.config/loglog/production.env
+ExecStart=/var/www/loglog/bin/rails server
+Restart=always
+RestartSec=2
+# Puma stops gracefully on TERM
+KillSignal=SIGTERM
+TimeoutStopSec=30
+
+[Install]
+WantedBy=default.target

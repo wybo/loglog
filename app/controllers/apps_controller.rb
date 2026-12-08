@@ -1,5 +1,5 @@
 #--#
-# Copyright: (c) 2006-2009 The LogiLogi Foundation <foundation@logilogi.org>
+# Copyright: (c) 2006-2026 The LogiLogi Foundation <foundation@logilogi.org>
 #
 # License:
 #   This file is part of the LogLog program. LogiLogi is Free Software.
@@ -12,28 +12,7 @@
 #++#
 
 class AppsController < ApplicationController
-  ### Layout
-
-  layout 'main'
-
-  ### Filters
-
-  before_filter :find, :page_name
-
-  ### Filter-method
-
-  def find_remote_user
-    @remote_user = RemoteUser.find(params[:user_id], :params => {
-        :perishable_token => params[:perishable_token]})
-  end
-  
-  def find
-    @app = App.find_by_name(params[:id])
-  end
-
-  ### REST-methods
-
   def index
-    @apps = App.find(:all)
+    @apps = App.order(:name)
   end
 end

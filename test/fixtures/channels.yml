@@ -2,14 +2,14 @@ userjohnjohnson:
   app: enll
   name: 'userjohnjohnson'
   title: 'John Johnsons channel'
-  created_at: <%= 6.weeks.ago.to_s(:db) %>
+  created_at: <%= 6.weeks.ago.to_fs(:db) %>
 logis:
   app: enll
   name: 'logis'
   title: 'Logis on en.LogiLogi.org'
-  created_at: <%= 6.weeks.ago.to_s(:db) %>
+  created_at: <%= 6.weeks.ago.to_fs(:db) %>
 remarks:
   app: enll
   name: 'remarks'
   title: 'Remarks on en.LogiLogi.org'
-  created_at: <%= 6.weeks.ago.to_s(:db) %>
+  created_at: <%= 6.weeks.ago.to_fs(:db) %>

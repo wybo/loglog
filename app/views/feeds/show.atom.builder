@@ -1,28 +1,15 @@
-atom_feed do |feed|
+atom_feed(root_url: app_channel_url(@app, @channel)) do |feed|
   feed.title(@title)
-  if @messages.empty?
-    feed.updated(Time.now)
-  else
-    feed.updated(@messages.first.created_at)
-  end
-  feed.link "rel" => "self",
-      "href" => url_for(:only_path => false, :format => 'atom')
-  feed.link "rel" => "alternate",
-      "href" => url_for(:only_path => false)
+  feed.updated(@messages.first&.created_at || @channel.created_at || Time.current)
 
   @messages.each do |message|
-    feed.entry(message, :url => message.url) do |entry|
-      entry.title(message.title)
-      entry.content(message.text + '...', :type => 'text')
-
-#      entry.categories do |categories|
-#        message.tags.each do |tag|
-#          categories.category(:term => tag)
-#        end
-#      end
-
+    feed.entry(message, url: message.url.presence || app_channel_url(@app, @channel),
+      published: message.created_at,
+      updated: message.created_at) do |entry|
+      entry.title(message.title.presence || message.kind || @channel.name)
+      entry.content("#{message.text}...", type: "text")
       entry.author do |author|
-        author.name(message.author)
+        author.name(message.author.presence || @app.name)
       end
     end
   end

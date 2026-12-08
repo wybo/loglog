@@ -1,0 +1,15 @@
+#!/bin/sh
+# Deploys a branch (default: the current one) to the server, from a
+# development checkout: pushes it into the checkout on the server, then runs
+# bin/server-update there.
+#
+#   bin/deploy [branch]
+#
+# The server is in DEPLOY_HOST (default: wybo@logilogi.org).
+set -eu
+
+host=${DEPLOY_HOST:-wybo@logilogi.org}
+branch=${1:-$(git rev-parse --abbrev-ref HEAD)}
+
+git push "$host:/var/www/loglog" "$branch:main"
+ssh "$host" "cd /var/www/loglog && bin/server-update"

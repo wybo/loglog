@@ -2,6 +2,6 @@
 
 <ul>
   <% @apps.each do |app| %>
-    <li><%= link_to app.name, app_channels_url(:app_id => app.name) %></li>
+    <li><%= link_to app.name, app_channels_url(app) %></li>
   <% end %>
 </ul>

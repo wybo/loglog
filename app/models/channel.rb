@@ -1,5 +1,5 @@
 #--#
-# Copyright: (c) 2009 The LogiLogi Foundation <foundation@logilogi.org>
+# Copyright: (c) 2009-2026 The LogiLogi Foundation <foundation@logilogi.org>
 #
 # License:
 #   This file is part of the LogLog program. LogLog is Free Software.
@@ -11,23 +11,31 @@
 #   (doc/LICENSE contains the full text of the legally binding license).
 #++#
 
-class Channel < ActiveRecord::Base
+# Where messages are sent to, like "logis" or "by_john_johnson". Each channel
+# can be read as an Atom feed and as daily, weekly and monthly periodicals.
+class Channel < ApplicationRecord
   ### Relationships
 
   belongs_to :app
-  has_many :messages, :dependent => :destroy
-  has_many :subscriptions, :dependent => :destroy
-  has_many :users, :through => :subscriptions
+  has_many :messages, dependent: :delete_all
 
   ### Filters
 
-  before_create :assert_title
+  before_validation :assert_title
 
-  ### Filter-methods
+  ### Validations
 
-  def assert_title
-    if self.title.nil? or self.title.empty?
-      self.title = self.name + " at " + self.app.name
-    end
+  validates :name, presence: true, length: { maximum: 40 }, uniqueness: { scope: :app_id }
+
+  ### Methods
+
+  def to_param
+    name
   end
+
+  private
+
+    def assert_title
+      self.title = "#{name} at #{app&.name}" if title.blank?
+    end
 end

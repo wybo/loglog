@@ -1,5 +1,5 @@
 #--#
-# Copyright: (c) 2006-2009 The LogiLogi Foundation <foundation@logilogi.org>
+# Copyright: (c) 2006-2026 The LogiLogi Foundation <foundation@logilogi.org>
 #
 # License:
 #   This file is part of the LogLog program. LogiLogi is Free Software.
@@ -12,57 +12,29 @@
 #++#
 
 class ApplicationController < ActionController::Base
-  helper :all # include all helpers, all the time
-  protect_from_forgery # See ActionController::RequestForgeryProtection for details
+  layout "main"
 
-  def find_app
-    @app = App.find_by_name(params[:app_id])
-  end
+  before_action :page_name
 
-  def find_channel
-    @channel = @app.channels.find_or_build_by_name(params[:channel_id])
-  end
+  private
 
-  # Returns the current app session, see authlogic.
-  #
-  def current_app_session
-    return @current_app_session if defined?(@current_app_session)
-    @current_app_session = AppSession.find
-  end
-
-  # Returns the logged in app.
-  #
-  def current_app
-    return @current_app if defined?(@current_app)
-    if self.current_app_session
-      @current_app = current_app_session.app
-    else
-      @current_app = nil
+    def find_app
+      @app = App.find_by!(name: params.expect(:app_id))
     end
-  end
 
-  # Makes sure an app is logged in.
-  #
-  # Note that it does not check whether the logged in app also is the
-  # app specified in the url.
-  #
-  def require_login
-    if self.current_app.nil?
-      flash[:warning] = "You must be logged in to access this page"
-#      redirect_to new_app_session_url
-      return false
+    def find_channel
+      @channel = @app.channels.find_or_build_by_name(params[:channel_id])
     end
-  end 
 
-  def page_name
-    @page_name = self.auto_page_name
-  end
+    # The app whose API key was sent (as the user name of HTTP Basic
+    # authentication, as ActiveResource does), or nil.
+    def current_app
+      return @current_app if defined?(@current_app)
 
-  def auto_page_name
-    return (params[:controller] + ' ' + params[:action]).gsub(/(^|\s)(.)/) {
-        $1 + $2.upcase }
-  end
+      @current_app = authenticate_with_http_basic { |api_key, _password| App.authenticate(api_key) }
+    end
 
-  # Scrub sensitive parameters from your log
-  # filter_parameter_logging :password
+    def page_name
+      @page_name = "#{params[:controller]} #{params[:action]}".titleize
+    end
 end

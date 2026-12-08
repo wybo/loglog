@@ -1,5 +1,5 @@
 #--#
-# Copyright: (c) 2006-2009 The LogiLogi Foundation <foundation@logilogi.org>
+# Copyright: (c) 2006-2026 The LogiLogi Foundation <foundation@logilogi.org>
 #
 # License:
 #   This file is part of the LogLog program. LogiLogi is Free Software.
@@ -12,46 +12,24 @@
 #++#
 
 class ChannelsController < ApplicationController
-  ### Layout
-
-  layout 'main'
-
-  ### Filters
-
-  before_filter :find_app
-  before_filter :find,
-    :except => :index
-  before_filter :page_name
-
-  ### Bodies
-
-  # see the BodyBuilder plugin.
-  #
-  # :head, :top and :sidebar are already set in application
-#  body_parts :post
-#
-#  top_body :navigation_bar
-
-  ### REST-methods
+  before_action :find_app
+  before_action :find, only: :show
 
   def index
-    @channels = @app.channels
+    @channels = @app.channels.order(:name)
   end
 
-  def show
-  end
+  def show; end
 
-  ### Filter-functions
+  private
 
-  def find
-    @channel = @app.channels.find_or_build_by_name(params[:id])
-  end
-
-  def page_name
-    if params[:action] == "show"
-      @page_name = "Channel " + @channel.name
-    else
-      super
+    def find
+      @channel = @app.channels.find_or_build_by_name(params[:id])
     end
-  end
+
+    def page_name
+      return super unless params[:action] == "show"
+
+      @page_name = "Channel #{params[:id]}"
+    end
 end

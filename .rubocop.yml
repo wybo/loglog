@@ -1,0 +1,158 @@
+# Omakase Ruby styling for Rails
+inherit_gem: { rubocop-rails-omakase: rubocop.yml }
+
+# On top of that: what keeps the code-base in current Ruby and Rails idiom.
+AllCops:
+  NewCops: enable
+  # The schema of the old sites, kept as it was dumped
+  Exclude: [ "db/legacy/**/*" ]
+
+Lint:
+  Enabled: true
+Lint/MissingSuper:
+  Enabled: false
+Lint/ConstantDefinitionInBlock:
+  Exclude: [ "test/**/*" ]
+
+Rails/ApplicationRecord: { Enabled: true }
+Rails/Blank: { Enabled: true }
+Rails/Present: { Enabled: true }
+Rails/Presence: { Enabled: true }
+Rails/DynamicFindBy: { Enabled: true }
+Rails/FindBy: { Enabled: true }
+Rails/FindEach: { Enabled: true }
+Rails/Validation: { Enabled: true }
+Rails/WhereNot: { Enabled: true }
+Rails/WhereEquals: { Enabled: true }
+Rails/Pluck: { Enabled: true }
+Rails/RedundantForeignKey: { Enabled: true }
+Rails/HttpPositionalArguments: { Enabled: true }
+Rails/RootPathnameMethods: { Enabled: true }
+Rails/FilePath: { Enabled: true }
+Rails/ActiveRecordAliases: { Enabled: true }
+Rails/ReadWriteAttribute: { Enabled: true }
+Rails/RefuteMethods: { Enabled: true }
+Rails/AssertNot: { Enabled: true }
+Rails/Delegate: { Enabled: true }
+Rails/TimeZone: { Enabled: true }
+Rails/Date: { Enabled: true }
+Rails/HttpStatusNameConsistency: { Enabled: true }
+Rails/RootPublicPath: { Enabled: true }
+Rails/EnvironmentComparison: { Enabled: true }
+Rails/NegateInclude: { Enabled: true }
+Rails/WhereRange: { Enabled: true }
+Rails/RakeEnvironment: { Enabled: true }
+Rails/StrongParametersExpect: { Enabled: true }
+Rails/ActiveRecordCallbacksOrder: { Enabled: true }
+Rails/ActionControllerFlashBeforeRender: { Enabled: true }
+Rails/ApplicationController: { Enabled: true }
+Rails/LexicallyScopedActionFilter: { Enabled: true }
+
+Performance: { Enabled: true }
+Security: { Enabled: true }
+
+Style/AndOr: { Enabled: true, EnforcedStyle: always }
+Style/Not: { Enabled: true }
+Style/RedundantSelf: { Enabled: true }
+Style/RedundantBegin: { Enabled: true }
+Style/RedundantParentheses: { Enabled: true }
+Style/RedundantCondition: { Enabled: true }
+Style/RedundantInterpolation: { Enabled: true }
+Style/NegatedIf: { Enabled: true }
+Style/NegatedUnless: { Enabled: true }
+Style/UnlessElse: { Enabled: true }
+Style/NilComparison: { Enabled: true }
+Style/NonNilCheck: { Enabled: true, IncludeSemanticChanges: false }
+Style/EmptyLiteral: { Enabled: true }
+Style/SymbolProc: { Enabled: true }
+Style/BlockDelimiters: { Enabled: true }
+Style/ClassCheck: { Enabled: true }
+Style/ColonMethodCall: { Enabled: true }
+Style/Lambda: { Enabled: true }
+Style/RaiseArgs: { Enabled: true }
+Style/HashEachMethods: { Enabled: true }
+Style/EachWithObject: { Enabled: true }
+Style/ZeroLengthPredicate: { Enabled: true }
+Style/NumericPredicate: { Enabled: true }
+Style/SafeNavigation: { Enabled: true }
+Style/IfUnlessModifier: { Enabled: true }
+Style/GuardClause: { Enabled: true }
+Style/ConditionalAssignment: { Enabled: true }
+Style/SelfAssignment: { Enabled: true }
+Style/StringConcatenation: { Enabled: true, Mode: conservative }
+Style/LineEndConcatenation: { Enabled: true }
+Style/MethodDefParentheses: { Enabled: true }
+Style/DefWithParentheses: { Enabled: true }
+Style/MethodCallWithoutArgsParentheses: { Enabled: true }
+Style/NestedParenthesizedCalls: { Enabled: true }
+Style/PreferredHashMethods: { Enabled: true }
+Style/CollectionMethods:
+  Enabled: true
+  PreferredMethods: { collect: map, "collect!": "map!", inject: inject, detect: find, find_all: select }
+Style/Alias: { Enabled: true, EnforcedStyle: prefer_alias_method }
+Style/Proc: { Enabled: true }
+Style/RescueModifier: { Enabled: true }
+Style/UnlessLogicalOperators: { Enabled: false }
+Style/WordArray: { Enabled: true }
+Style/SymbolArray: { Enabled: true }
+Style/TernaryParentheses: { Enabled: true, EnforcedStyle: require_parentheses_when_complex }
+Style/MultilineTernaryOperator: { Enabled: true }
+Style/EvenOdd: { Enabled: true }
+Style/CaseEquality: { Enabled: true }
+Style/For: { Enabled: true }
+Style/WhileUntilModifier: { Enabled: true }
+Style/MutableConstant: { Enabled: true }
+Style/ItBlockParameter: { Enabled: true }
+Style/ArgumentsForwarding: { Enabled: true }
+Style/HashTransformValues: { Enabled: true }
+Style/MapToHash: { Enabled: true }
+Style/RedundantSort: { Enabled: true }
+Style/Sample: { Enabled: true }
+Style/RandomWithOffset: { Enabled: true }
+Style/RegexpLiteral: { Enabled: true }
+Style/RedundantRegexpEscape: { Enabled: true }
+Style/EmptyElse: { Enabled: true }
+Style/EmptyMethod: { Enabled: true }
+Style/CommentedKeyword: { Enabled: true }
+Style/InverseMethods: { Enabled: true }
+Style/NestedTernaryOperator: { Enabled: true }
+Style/MultilineIfThen: { Enabled: true }
+Style/OneLineConditional: { Enabled: true }
+Style/ParallelAssignment: { Enabled: true }
+Style/RedundantException: { Enabled: true }
+Style/SignalException: { Enabled: true }
+Style/NumericLiterals: { Enabled: true }
+
+Layout/LineLength:
+  Enabled: true
+  Max: 120
+  Exclude: [ "test/models/logi_version_test.rb" ] # texts of logis
+Layout/MultilineMethodCallIndentation: { Enabled: true, EnforcedStyle: indented }
+Layout/MultilineOperationIndentation: { Enabled: true, EnforcedStyle: indented }
+Layout/FirstArgumentIndentation: { Enabled: true, EnforcedStyle: consistent }
+Layout/ArgumentAlignment: { Enabled: true, EnforcedStyle: with_fixed_indentation }
+Layout/ParameterAlignment: { Enabled: true, EnforcedStyle: with_fixed_indentation }
+Layout/FirstHashElementIndentation: { Enabled: true, EnforcedStyle: consistent }
+Layout/FirstArrayElementIndentation: { Enabled: true, EnforcedStyle: consistent }
+Layout/HashAlignment: { Enabled: true }
+Layout/ArrayAlignment: { Enabled: true, EnforcedStyle: with_fixed_indentation }
+Layout/MultilineHashBraceLayout: { Enabled: true }
+Layout/MultilineMethodCallBraceLayout: { Enabled: true }
+Layout/MultilineArrayBraceLayout: { Enabled: true }
+Layout/MultilineBlockLayout: { Enabled: true }
+Layout/BlockEndNewline: { Enabled: true }
+Layout/ClosingParenthesisIndentation: { Enabled: true }
+Layout/EmptyLineBetweenDefs: { Enabled: true }
+Layout/EmptyLines: { Enabled: true }
+Layout/ExtraSpacing: { Enabled: true }
+Layout/SpaceAroundOperators: { Enabled: true }
+Layout/SpaceBeforeBlockBraces: { Enabled: true }
+Layout/SpaceInsideParens: { Enabled: true }
+Layout/IndentationWidth: { Enabled: true }
+Layout/CaseIndentation: { Enabled: true }
+Layout/ElseAlignment: { Enabled: true }
+Layout/RescueEnsureAlignment: { Enabled: true }
+Layout/AccessModifierIndentation: { Enabled: true }
+Layout/EmptyLinesAroundAccessModifier: { Enabled: true }
+
+Naming/PredicatePrefix: { Enabled: false }

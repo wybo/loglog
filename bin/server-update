@@ -1,0 +1,38 @@
+#!/bin/sh
+# Brings LogLog on the server up to date with the code that was just pushed
+# into its checkout (by bin/deploy): installs the gems, prepares the database
+# and restarts the site. See config/deploy/README.md.
+set -eu
+
+APP_ROOT=$(cd "$(dirname "$0")/.." && pwd)
+ENV_FILE=${LOGLOG_ENV_FILE:-$HOME/.config/loglog/production.env}
+RUBY_BIN=${LOGLOG_RUBY_BIN:-$HOME/.rubies/ruby-4.0.10/bin}
+
+cd "$APP_ROOT"
+PATH=$RUBY_BIN:/usr/local/bin:/usr/bin:/bin
+export PATH
+set -a
+. "$ENV_FILE"
+set +a
+
+echo "== $(git log -1 --format='%h %s')"
+
+echo "== Installing gems"
+# Shared with LogiLogi, which uses the same versions
+bundle config set --local path "$HOME/.local/share/logilogi/bundle"
+bundle config set --local frozen true
+bundle config set --local without "development test"
+bundle install --quiet
+
+echo "== Preparing the database"
+# Creates it on the first run, migrates it after that
+bin/rails db:prepare
+
+echo "== Restarting the site"
+if systemctl --user is-enabled --quiet loglog 2>/dev/null; then
+  systemctl --user restart loglog
+  sleep 5
+  systemctl --user --no-pager --lines=5 status loglog
+else
+  echo "The loglog service is not installed yet (see config/deploy/README.md)"
+fi

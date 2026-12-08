@@ -1,46 +1,28 @@
-# Methods added to this helper will be available to all templates in the application.
 module ApplicationHelper
-  # for feed
-  def message_url(args)
-  end
-
   def site_name_link(options = {})
-    if options[:text]
-      text = options[:text]
-    else
-      text = self.site_name(options)
-    end
-    url = root_url
-    return link_to(text, url, :class => 'sitename')
+    link_to(options[:text] || site_name(options), root_url, class: "sitename")
   end
 
   def site_name(options = {})
-    if options[:length]
-      return self.pre_truncate(SITE_NAME,
-          :length => options[:length])
-    else
-      return SITE_NAME
-    end
+    options[:length] ? pre_truncate(SITE_NAME, length: options[:length]) : SITE_NAME
   end
 
+  # Cuts off the start of the text instead of the end
   def pre_truncate(text, options = {})
-    options[:length] ||= 30
-    if text.size > options[:length]
-      return '..' + text[(text.size - options[:length] + 2)..-1]
-    else
-      return text
-    end
+    length = options[:length] || 30
+    (text.size > length) ? "..#{text[(text.size - length + 2)..]}" : text
   end
 
-  def show_flash(type = nil)
-    if flash[:warning] or flash[:notice] or flash[:error] or (type and flash[type])
-      render :partial => 'application/flash',
-          :locals => { :flash => flash, :type => type }
-    end
+  def show_flash
+    messages = flash.to_hash.slice("warning", "notice", "error")
+    return if messages.empty?
+
+    tag.div(safe_join(messages.map { |type, text| tag.p(text, class: type) }), class: "flash")
   end
 
+  # A link with an icon of the type (rss, txt) above it
   def link_to_type(type, name, url)
-    link_to(image_tag(type + ".png"), url, :class => "typeimg") +
-    '<div class="belowtype">' + link_to('[' + name + ']', url) + '</div>'
+    link_to(image_tag("#{type}.png", alt: name), url, class: "typeimg") +
+      tag.div(link_to("[#{name}]", url), class: "belowtype")
   end
 end
