@@ -47,9 +47,9 @@ One for each language of LogiLogi; each prints its API key:
 
     set -a; . ~/.config/loglog/production.env; set +a
     export PATH=$HOME/.rubies/ruby-4.0.10/bin:$PATH
-    bin/rails apps:create NAME=enll EMAIL=foundation@logilogi.org
-    bin/rails apps:create NAME=frll EMAIL=fr@logilogi.org
-    bin/rails apps:create NAME=esll EMAIL=es@logilogi.org
+    bin/rails apps:create NAME=enll EMAIL=foundation-en@logilogi.org
+    bin/rails apps:create NAME=frll EMAIL=foundation-fr@logilogi.org
+    bin/rails apps:create NAME=esll EMAIL=foundation-es@logilogi.org
 
 (`bin/rails apps:list` shows them again, `apps:regenerate_key NAME=..` makes a
 new key.)
