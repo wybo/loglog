@@ -9,7 +9,7 @@ whose Ruby, gems and conventions it shares), as https://log.logilogi.org/.
 | Settings | ~/.config/loglog/production.env (see production.env.example) |
 | Database | /var/www/loglog/storage/production.sqlite3 |
 | Service | `loglog` (systemd user service of wybo), Puma on 127.0.0.1:3304 |
-| Backups | ~/backup/logilogi/loglog_production-*.sqlite3.gz (cron) |
+| Backups | ~/backup/logilogi/loglog_production-*.sqlite3.gz (by /etc/cron.daily/logilogi-backup of LogiLogi) |
 | Apps | enll, frll, esll: one for each language of LogiLogi |
 
 Deploy from a development checkout with `bin/deploy` (pushes the current
